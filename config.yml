@@ -1,0 +1,5 @@
+---
+logging:
+  level: INFO
+  loggers:
+    istvan.habram: DEBUG
