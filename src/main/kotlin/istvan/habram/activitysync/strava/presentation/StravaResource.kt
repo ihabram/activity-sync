@@ -21,7 +21,7 @@ class StravaResource(
         @QueryParam("hub.verify_token") verify_token: String,
     ): WebhookValidationResponse {
         if (!stravaService.verifyToken(verify_token))
-            WebApplicationException(Response.Status.UNAUTHORIZED)
+            throw WebApplicationException(Response.Status.UNAUTHORIZED)
         return WebhookValidationResponse(challenge)
     }
 }
