@@ -3,3 +3,5 @@ logging:
   level: INFO
   loggers:
     istvan.habram: DEBUG
+
+strava-verify-token: ${STRAVA_VERIFY_TOKEN}
