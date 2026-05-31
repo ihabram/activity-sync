@@ -30,3 +30,4 @@ replay_pid*
 .idea
 dependency-reduced-pom.xml
 /learnings
+.env
