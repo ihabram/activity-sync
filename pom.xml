@@ -18,7 +18,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <dropwizard.version>5.0.1</dropwizard.version>
         <kotlin.version>2.2.0</kotlin.version>
-        <mainClass>istvan.habram.activitysync.ActivitySyncApplication</mainClass>
+        <mainClass>istvan.habram.activitysync.App</mainClass>
     </properties>
 
     <dependencyManagement>
@@ -74,7 +74,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <jvmTarget>11</jvmTarget>
+                    <jvmTarget>21</jvmTarget>
                 </configuration>
             </plugin>
             <plugin>
