@@ -1,13 +1,12 @@
 package istvan.habram.activitysync;
 
-import io.dropwizard.core.Application;
 import io.dropwizard.core.setup.Bootstrap;
 import io.dropwizard.core.setup.Environment;
 
-public class activitysyncApplication extends Application<activitysyncConfiguration> {
+public class Application extends io.dropwizard.core.Application<Configuration> {
 
     public static void main(final String[] args) throws Exception {
-        new activitysyncApplication().run(args);
+        new Application().run(args);
     }
 
     @Override
@@ -16,12 +15,12 @@ public class activitysyncApplication extends Application<activitysyncConfigurati
     }
 
     @Override
-    public void initialize(final Bootstrap<activitysyncConfiguration> bootstrap) {
+    public void initialize(final Bootstrap<Configuration> bootstrap) {
         // TODO: application initialization
     }
 
     @Override
-    public void run(final activitysyncConfiguration configuration,
+    public void run(final Configuration configuration,
                     final Environment environment) {
         // TODO: implement application
     }
