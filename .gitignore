@@ -31,3 +31,4 @@ replay_pid*
 dependency-reduced-pom.xml
 /learnings
 .env
+http/http-client.env.json
