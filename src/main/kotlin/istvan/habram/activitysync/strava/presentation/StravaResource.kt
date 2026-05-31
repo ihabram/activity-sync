@@ -2,6 +2,7 @@ package istvan.habram.activitysync.strava.presentation
 
 import istvan.habram.activitysync.strava.application.StravaService
 import istvan.habram.activitysync.strava.model.StravaWebhook
+import jakarta.validation.Valid
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
@@ -29,7 +30,7 @@ class StravaResource(
 
     @POST
     @Path("webhook")
-    fun createWebhook(stravaWebhook: StravaWebhook): Response {
+    fun createWebhook(@Valid stravaWebhook: StravaWebhook): Response {
         LOG.info("Webhook arrived {}", stravaWebhook)
 
         return Response.ok().build()
