@@ -15,8 +15,8 @@ class StravaResourceTest {
         .build()
 
     @Test
-    fun testValidationSuccess() {
-        val response = extension.target("/strava/validateWebhook")
+    fun validationTestSuccess() {
+        val response = extension.target("/strava/webhook")
             .queryParam("hub.mode", "subscribe")
             .queryParam("hub.challenge", "abc123")
             .queryParam("hub.verify_token", "my-secret")
@@ -29,8 +29,8 @@ class StravaResourceTest {
     }
 
     @Test
-    fun testValidationFailure() {
-        val response = extension.target("/strava/validateWebhook")
+    fun validationTestFailure() {
+        val response = extension.target("/strava/webhook")
             .queryParam("hub.mode", "subscribe")
             .queryParam("hub.challenge", "abc123")
             .queryParam("hub.verify_token", "not-my-secret")
