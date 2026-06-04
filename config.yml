@@ -5,3 +5,9 @@ logging:
     istvan.habram: DEBUG
 
 strava-verify-token: ${STRAVA_VERIFY_TOKEN}
+
+database:
+  driverClass: org.postgresql.Driver
+  url: jdbc:postgresql://localhost:5432/activitysync
+  user: myuser
+  password: mypassword
