@@ -5,28 +5,30 @@ import io.dropwizard.core.Application
 import io.dropwizard.core.setup.Bootstrap
 import io.dropwizard.core.setup.Environment
 import io.dropwizard.db.DataSourceFactory
-import io.dropwizard.jdbi3.JdbiFactory
 import io.dropwizard.migrations.MigrationsBundle
-import istvan.habram.activitysync.strava.application.StravaService
-import istvan.habram.activitysync.strava.presentation.StravaResource
+import ru.vyarus.dropwizard.guice.GuiceBundle
+import ru.vyarus.guicey.jdbi3.JdbiBundle
 
-class App : Application<Config>() {
+open class App : Application<Config>() {
+
+    private val guiceBundle: GuiceBundle = GuiceBundle.builder()
+        .enableAutoConfig("istvan.habram.activitysync")
+        .bundles(JdbiBundle.forDatabase { configuration: Config, _ -> configuration.database })
+        .build()
+
     override fun initialize(bootstrap: Bootstrap<Config>) {
         bootstrap.objectMapper.registerModule(KotlinModule.Builder().build())
+        bootstrap.addBundle(guiceBundle)
         bootstrap.addBundle(object : MigrationsBundle<Config>() {
-            override fun getDataSourceFactory(configuration: Config): DataSourceFactory {
-                return configuration.database
-            }
+            override fun getDataSourceFactory(configuration: Config): DataSourceFactory = configuration.database
         })
     }
 
     override fun run(configuration: Config, environment: Environment) {
-        val jdbi = JdbiFactory().build(environment, configuration.database, "postgresql")
-
-        val stravaService = StravaService(configuration.stravaVerifyToken)
-        val stravaResource = StravaResource(stravaService)
-        environment.jersey().register(stravaResource)
+        // Guicey automatically manages resources and JDBI instance
     }
+
+    fun getGuiceBundle(): GuiceBundle = guiceBundle
 
     companion object {
         @JvmStatic
